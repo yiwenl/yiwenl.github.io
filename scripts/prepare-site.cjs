@@ -65,10 +65,11 @@ async function prepare() {
 
   const projectImages = new Set();
   for (const project of projects) {
-    projectImages.add(project.homeCover?.src || project.innerCover);
-    if (!project.coverVideo) projectImages.add(project.innerCover);
+    projectImages.add(project.innerCover);
+    if (project.homeCover) projectImages.add(project.homeCover.src);
     for (const media of project.medias) {
       if (media.type === "image") projectImages.add(media.url);
+      if (media.poster) projectImages.add(media.poster);
     }
   }
   for (const src of projectImages) {

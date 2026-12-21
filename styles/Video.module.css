@@ -1,0 +1,53 @@
+.preview,
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.preview img {
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+.preview svg {
+  position: relative;
+}
+
+.preview:hover img,
+.preview:focus-visible img {
+  opacity: 1;
+}
+
+.preview:focus-visible,
+.frame:focus-visible,
+.caption a:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+.caption {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #333;
+  font: 14px/1.2 Inconsolata, monospace;
+}
+
+.caption a {
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
