@@ -16,7 +16,9 @@
 .coverVideo {
   display: block;
   width: 100%;
-  aspect-ratio: 1920 / 540;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100svh - 50px);
+  object-fit: contain;
   box-sizing: content-box;
   padding-top: 50px;
   background: #000;

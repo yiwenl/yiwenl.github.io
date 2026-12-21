@@ -44,6 +44,7 @@ const Project = ({ project }) => {
           <video
             ref={videoRef}
             className={styles.coverVideo}
+            style={{ aspectRatio: project.coverVideoAspectRatio }}
             src={coverVideo}
             poster={project.innerCover}
             aria-label={project.coverAlt || project.title}

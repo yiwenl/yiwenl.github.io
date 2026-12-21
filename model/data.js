@@ -8,9 +8,10 @@ export default {
         src: "/assets/projects/weathernext2-fung-wong.jpg",
         alt: "WeatherNext Cyclones shows Typhoon Fung-wong’s wind speed as a violet ribbon rising above its curved track.",
       },
-      innerCover: "/assets/projects/weathernext2-cover.jpg",
+      innerCover: "/assets/projects/weathernext2-globe.jpg",
+      coverVideo: "/assets/projects/weathernext2-fung-wong.mp4",
       coverAlt:
-        "Cyclone Narelle’s observed and forecast wind speeds rise and fall along the northern coast of Australia.",
+        "Selecting Typhoon Fung-wong on the globe opens a flat map. The camera tilts to reveal wind speed along the track, with layer controls, comparison charts and a timeline.",
       description: `I worked on the 3D visualisation for WeatherNext Cyclones. I built a series of prototypes to explore which views worked best at different scales, from tracing patterns across entire oceans to following a single storm.
 
 I proposed starting with a globe and switching to a flat map when you select a cyclone. One of my prototypes became the basis for the camera movement and timing of that transition.
@@ -19,8 +20,8 @@ The camera first looks straight down at the map so you can trace the storm’s p
       medias: [
         {
           type: "image",
-          url: "/assets/projects/weathernext2-globe.jpg",
-          alt: "The globe shows colour-coded storm tracks across the Atlantic and eastern Pacific, with featured storms and collections on either side.",
+          url: "/assets/projects/weathernext2-cover.jpg",
+          alt: "Cyclone Narelle’s observed and forecast wind speeds rise and fall along the northern coast of Australia.",
         },
         {
           type: "image",
@@ -44,6 +45,7 @@ The camera first looks straight down at the map so you can trace the storm’s p
       },
       innerCover: "/assets/projects/grammy-interface.jpg",
       coverVideo: "/assets/projects/grammy-interface.mp4",
+      coverVideoAspectRatio: "32 / 9",
       coverAlt:
         "A winding stream of music labels flows between circular menus on both sides of the screen.",
       description: `I worked on the real-time visuals for Musical Crossroads, a music discovery interface created by FIELD.IO for IBM and the GRAMMY Museum®.
