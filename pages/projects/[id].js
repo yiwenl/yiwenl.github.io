@@ -4,6 +4,7 @@ import SiteData from "../../model/data";
 import styles from "../../styles/Project.module.css";
 
 import Image from "next/image";
+import { useEffect, useRef } from "react";
 
 // components
 import Meta from "../../components/Meta";
@@ -22,17 +23,54 @@ const Project = ({ project }) => {
   });
   const nextIndex = index === projects.length - 1 ? 0 : index + 1;
   const nextProject = projects[nextIndex];
-  const { medias, description } = project;
+  const { medias, description, coverVideo, credit } = project;
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    // Native controls remain available when the browser blocks autoplay.
+    video.play().catch(() => {});
+  }, [coverVideo]);
+
   return (
     <>
       <Meta title={`Wensday | ${project.title}`} />
       <Header />
       <div>
-        <div className={styles.imageWrapperMain}>
-          <Image src={project.innerCover} fill alt={project.title} />
-        </div>
+        {coverVideo ? (
+          <video
+            ref={videoRef}
+            className={styles.coverVideo}
+            src={coverVideo}
+            poster={project.innerCover}
+            aria-label={project.coverAlt || project.title}
+            muted
+            playsInline
+            loop
+            controls
+            preload="none"
+          />
+        ) : (
+          <div className={styles.imageWrapperMain}>
+            <Image
+              src={project.innerCover}
+              fill
+              alt={project.coverAlt || project.title}
+            />
+          </div>
+        )}
         <div className={styles.container}>
-          <p className={styles.description}>{description}</p>
+          <div className={styles.description}>
+            <p>{description}</p>
+            {credit && (
+              <a className={styles.credit} href={credit.url}>
+                {credit.label}
+              </a>
+            )}
+          </div>
 
           <div className={styles.medias}>
             {medias.map((m, i) => (

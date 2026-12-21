@@ -3,11 +3,11 @@ import styles from "../styles/Project.module.css";
 import Image from "next/image";
 import ReactPlayer from "react-player";
 
-const Media = ({ media: { type, url } }) => {
+const Media = ({ media: { type, url, alt = url, aspectRatio } }) => {
   if (type === "image") {
     return (
-      <div className={styles.imageWrapper}>
-        <Image src={url} fill alt={url} />
+      <div className={styles.imageWrapper} style={{ aspectRatio }}>
+        <Image src={url} fill alt={alt} />
       </div>
     );
   } else {

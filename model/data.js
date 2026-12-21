@@ -1,34 +1,110 @@
 export default {
-  projects: [{
-    id: "ibm-observability-solutions",
-    title: "IBM Observability Solutions",
-    subtitle: "Interactive Data Visualisation",
-    cover: "/assets/projects/ibm-cover.jpg",
-    innerCover: "/assets/projects/ibm-cover.jpg",
-    description: `An immersive, interactive experience built to tell complex stories about IT systems and observability through visuals and gestures. I worked as the developer on this project, helping to turn abstract service simulations into something users could explore and engage with.
+  projects: [
+    {
+      id: "weathernext2",
+      title: "WeatherNext Cyclones",
+      subtitle: "Interactive Forecast Visualisation",
+      homeCover: {
+        src: "/assets/projects/weathernext2-fung-wong.jpg",
+        alt: "WeatherNext Cyclones shows Typhoon Fung-wong’s wind speed as a violet ribbon rising above its curved track.",
+      },
+      innerCover: "/assets/projects/weathernext2-cover.jpg",
+      coverAlt:
+        "Cyclone Narelle’s observed and forecast wind speeds rise and fall along the northern coast of Australia.",
+      description: `I worked on the 3D visualisation for WeatherNext Cyclones. I built a series of prototypes to explore which views worked best at different scales, from tracing patterns across entire oceans to following a single storm.
+
+I proposed starting with a globe and switching to a flat map when you select a cyclone. One of my prototypes became the basis for the camera movement and timing of that transition.
+
+The camera first looks straight down at the map so you can trace the storm’s path. As the camera tilts, the track rises into a translucent ribbon. The stronger the wind, the taller the ribbon. You can see it rise to a peak as Hurricane Erin crosses the Atlantic, then dip as the storm turns north.`,
+      medias: [
+        {
+          type: "image",
+          url: "/assets/projects/weathernext2-globe.jpg",
+          alt: "The globe shows colour-coded storm tracks across the Atlantic and eastern Pacific, with featured storms and collections on either side.",
+        },
+        {
+          type: "image",
+          url: "/assets/projects/weathernext2-melissa.jpg",
+          alt: "Forecast paths for Hurricane Melissa fan out across the Atlantic beneath the observed and predicted wind speed profiles.",
+        },
+        {
+          type: "image",
+          url: "/assets/projects/weathernext2-erin.jpg",
+          alt: "Hurricane Erin’s track curves across the Atlantic in a long arc. Forecast paths fan out beneath the wind speed ribbon, flanked by map controls and comparison charts.",
+        },
+      ],
+    },
+    {
+      id: "ibm-grammy-museum",
+      title: "IBM × GRAMMY Museum",
+      subtitle: "Music Discovery Interface",
+      homeCover: {
+        src: "/assets/projects/grammy-cover.jpg",
+        alt: "IBM × GRAMMY Museum. A visitor explores the 1950s through coloured rings of artists, songs and genres.",
+      },
+      innerCover: "/assets/projects/grammy-interface.jpg",
+      coverVideo: "/assets/projects/grammy-interface.mp4",
+      coverAlt:
+        "A winding stream of music labels flows between circular menus on both sides of the screen.",
+      description: `I worked on the real-time visuals for Musical Crossroads, a music discovery interface created by FIELD.IO for IBM and the GRAMMY Museum®.
+
+A ribbon of coloured labels winds across the screen, carrying 150 years of music history. Drag a label out of the stream and it becomes the centre of a circle. Related artists, recordings and genres gather around it in concentric arcs.
+
+Pick the 1950s, for example, and you’ll find Bill Haley and Paul Anka along the rings. The ribbon keeps flowing between the circles, so several visitors can explore different parts of the archive at once.`,
+      credit: {
+        label: "Images and video via FIELD.IO",
+        url: "https://field.io/work/ibm-x-grammy-museum-music-discovery-interface",
+      },
+      medias: [
+        {
+          type: "image",
+          url: "/assets/projects/grammy-stream.jpg",
+          aspectRatio: "1640 / 1032",
+          alt: "Pastel bands of music labels curve around a prompt to touch and drag a genre.",
+        },
+        {
+          type: "image",
+          url: "/assets/projects/grammy-cover.jpg",
+          alt: "A hand reaches towards the 1950s at the centre of rings labelled with artists including Bill Haley and Paul Anka.",
+        },
+        {
+          type: "image",
+          url: "/assets/projects/grammy-visitors.jpg",
+          aspectRatio: "3 / 2",
+          alt: "Visitors explore separate circles on either side of the same stream of music.",
+        },
+      ],
+    },
+    {
+      id: "ibm-observability-solutions",
+      title: "IBM Observability Solutions",
+      subtitle: "Interactive Data Visualisation",
+      cover: "/assets/projects/ibm-cover.jpg",
+      innerCover: "/assets/projects/ibm-cover.jpg",
+      description: `An immersive, interactive experience built to tell complex stories about IT systems and observability through visuals and gestures. I worked as the developer on this project, helping to turn abstract service simulations into something users could explore and engage with.
 
 Built with WebGL, the experience lets users interact directly with a modular 3D environment—shifting perspectives, discovering data, and revealing layered narratives. It was a deep dive into experimenting with how best to visualise different aspects of system behaviour, making something usually hidden feel tangible, fluid, and even playful.
 
 At its core, the project is about making complexity approachable—giving users the tools to explore, understand, and tell their own stories through interaction.`,
-    medias: [
-      {
-        type: "image",
-        url: "/assets/projects/ibm01.jpg",
-      },
-      {
-        type: "image",
-        url: "/assets/projects/ibm02.jpg",
-      },
-      {
-        type: "vimeo",
-        url: "https://youtu.be/7fiJKrWAsJg",
-      },
-      {
-        type: "vimeo",
-        url: "https://youtu.be/_l1FyznFs7I",
-      },
-    ],
-  },
+      medias: [
+        {
+          type: "image",
+          url: "/assets/projects/ibm01.jpg",
+        },
+        {
+          type: "image",
+          url: "/assets/projects/ibm02.jpg",
+        },
+        {
+          type: "vimeo",
+          url: "https://youtu.be/7fiJKrWAsJg",
+        },
+        {
+          type: "vimeo",
+          url: "https://youtu.be/_l1FyznFs7I",
+        },
+      ],
+    },
     {
       id: "brain-virtual-theater",
       title: "Brain Virtual Theater",
