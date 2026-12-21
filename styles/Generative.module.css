@@ -42,6 +42,11 @@
   text-align: center;
 }
 
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .wrapper {
   display: flex;
 }
@@ -73,6 +78,45 @@
   aspect-ratio: 1 / 1;
 }
 
+.triptych {
+  aspect-ratio: 2 / 1;
+}
+
+.triptych .imageWrapper {
+  display: flex;
+  align-items: center;
+  aspect-ratio: auto;
+}
+
+.triptych .imageWrapper img {
+  min-width: 0;
+  height: auto;
+}
+
+.galleryTrigger {
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.galleryTrigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.galleryCount {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  color: white;
+  background: rgba(0, 0, 0, 0.7);
+  font: 13px/1 Inconsolata, monospace;
+}
+
 .projectTitle {
   font-family: "Inconsolata";
   font-style: normal;
@@ -91,6 +135,14 @@
   }
   .column {
     width: 100%;
+  }
+
+  .triptych {
+    aspect-ratio: 5 / 4;
+  }
+
+  .triptych .imageWrapper {
+    width: 88%;
   }
 }
 

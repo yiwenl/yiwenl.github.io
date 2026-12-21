@@ -3,7 +3,7 @@ import Image from "next/image";
 import styles from "../styles/ProjectItem.module.css";
 
 const ProjectItem = ({
-  project: { id, title, subtitle, innerCover: cover },
+  project: { id, title, subtitle, homeCover, innerCover },
 }) => {
   return (
     <div className={styles.container}>
@@ -20,7 +20,11 @@ const ProjectItem = ({
       </div>
       <div className={styles.imageWrapper}>
         <Link href="/projects/[id]" as={`/projects/${id}`}>
-          <Image src={cover} alt="" fill />
+          <Image
+            src={homeCover?.src || innerCover}
+            alt={homeCover?.alt || title}
+            fill
+          />
         </Link>
       </div>
     </div>

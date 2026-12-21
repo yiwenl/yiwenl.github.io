@@ -9,33 +9,26 @@
 }
 
 .title {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: 25% minmax(max-content, 40%) 1fr;
+  align-items: end;
   box-sizing: border-box;
-  /* background: rgba(255, 0, 0, 0.25); */
   padding: 0 40px;
   color: #1e1e1e;
-  height: 60px;
-  margin-bottom: 10px;
+  min-height: 60px;
+  margin-bottom: 16px;
 }
 
 .title h2 {
-  top: 0;
-  position: absolute;
-  margin-left: 20%;
-
   font-family: "title";
   font-style: normal;
   font-weight: 100;
-  font-size: 56px;
-  margin-top: -4px;
+  font-size: min(4vw, 56px);
+  line-height: 1;
 }
 
 .title h3 {
-  position: absolute;
-  margin-left: 60%;
-
+  padding-left: 24px;
   text-transform: uppercase;
   font-family: "Inconsolata";
   font-style: normal;
@@ -60,10 +53,12 @@
 
 @media screen and (max-width: 768px) {
   .title {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    height: auto;
+    min-height: 0;
+    margin-bottom: 10px;
     padding: 0 0 0 16px;
   }
 
@@ -72,15 +67,13 @@
   }
 
   .title h2 {
-    position: static;
-    margin-left: 0;
-    margin-top: 0;
+    font-size: min(9vw, 56px);
+    line-height: normal;
   }
 
   .title h3 {
-    position: static;
+    padding-left: 0;
     margin-left: 2px;
-    margin-top: -6px;
     text-align: left;
   }
 }
