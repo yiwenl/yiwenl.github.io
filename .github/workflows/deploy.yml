@@ -32,6 +32,8 @@ jobs:
         run: npm ci
 
       - name: Build Next.js project
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: npm run export
 
       - name: Setup Pages

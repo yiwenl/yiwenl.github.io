@@ -1,6 +1,6 @@
 import styles from "../styles/Landing.module.css";
-// import WebGL from "./WebGL";
-import bg from "../assets/cover.jpg";
+import ResponsiveImage from "./ResponsiveImage";
+import sets from "../model/image-sets.json";
 
 const LINES = [
   "WENSDAY is the portfolio of",
@@ -10,18 +10,18 @@ const LINES = [
 
 const Landing = () => {
   return (
-    <div
-      className={styles.container}
-      style={{
-        backgroundImage: `url(${bg.src})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
-      {/* <WebGL /> */}
-      {/* <div className={styles.coverWrapper}>
-        <Image src={"/assets/cover.jpg"} fill alt={"cover"} />
-      </div> */}
+    <div className={styles.container}>
+      <picture>
+        <source media="(max-aspect-ratio: 2/3)" sizes="66.67vh" srcSet={sets.portrait} />
+        <ResponsiveImage
+          className={styles.cover}
+          src="/assets/cover.jpg"
+          sizes="max(100vw, calc(100vh * 16 / 9))"
+          alt=""
+          fill
+          priority
+        />
+      </picture>
       <h1 className={styles.headline}>
         {LINES.map((text, i) => (
           <span

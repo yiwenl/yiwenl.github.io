@@ -1,10 +1,13 @@
 import styles from "../styles/Generative.module.css";
-import Image from "next/image";
+import ResponsiveImage from "./ResponsiveImage";
 import { useState } from "react";
 import GenerativeGallery from "./GenerativeGallery";
 
 const GenerativeItem = ({ project, small = false, index = 0 }) => {
   const [open, setOpen] = useState(false);
+  const sizes = index < 2
+    ? "(max-width: 500px) 40vw, min(30vw, 384px)"
+    : `(max-width: 500px) 80vw, (max-width: 768px) 60vw, ${small ? "min(15vw, 192px)" : "min(30vw, 384px)"}`;
   const itemClass = [
     styles.item,
     styles.fadeInUp,
@@ -13,17 +16,20 @@ const GenerativeItem = ({ project, small = false, index = 0 }) => {
   ].filter(Boolean).join(" ");
   const thumbnail = project.triptych ? (
     project.triptych.map(({ path, width, height }) => (
-      <Image
+      <ResponsiveImage
         key={path}
         src={`/assets/generative/${path}`}
+        sizes="(max-width: 768px) 29.33vw, (max-width: 1280px) 20vw, 256px"
         width={width}
         height={height}
+        style={{ aspectRatio: `${width} / ${height}` }}
         alt=""
       />
     ))
   ) : (
-    <Image
+    <ResponsiveImage
       src={`/assets/generative/${project.path}`}
+      sizes={sizes}
       fill
       priority={index < 2}
       alt={project.title}

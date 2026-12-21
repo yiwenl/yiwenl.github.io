@@ -12,6 +12,11 @@ node_modules/
 /.next/
 /out/
 
+# Generated before Next.js starts
+/model/image-sets.json
+/public/responsive/
+/public/sitemap.xml
+
 # production
 /build
 

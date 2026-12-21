@@ -1,4 +1,4 @@
-import Meta from "../components/Meta";
+import Head from "next/head";
 import Header from "../components/Header";
 
 import styles from "../styles/404.module.css";
@@ -6,11 +6,14 @@ import styles from "../styles/404.module.css";
 const Custom404 = () => {
   return (
     <>
-      <Meta title={"Wensday | Not Found"} />
+      <Head>
+        <title>Page Not Found | Wensday</title>
+        <meta name="robots" content="noindex" />
+      </Head>
       <Header />
-      <div className={styles.container}>
+      <main className={styles.container}>
         <h1>Error 404</h1>
-      </div>
+      </main>
     </>
   );
 };

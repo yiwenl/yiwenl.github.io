@@ -8,7 +8,11 @@ import Footer from "../components/Footer";
 const About = () => {
   return (
     <div className={styles.about}>
-      <Meta title={"Wensday | About"} />
+      <Meta
+        path="/about/"
+        title="About Yi-Wen Lin | Wensday"
+        description="Meet Yi-Wen Lin, the creative coder behind Wensday. Explore his talks, interviews and writing on generative art, or download his CV."
+      />
       <Header />
       <div
         className={`${styles.logo} ${styles.fadeInUp}`}
@@ -16,8 +20,8 @@ const About = () => {
       >
         <Image src={"/assets/logo.svg"} alt="" fill className={styles.image} />
       </div>
-      <div className={styles.container}>
-        <p
+      <main className={styles.container}>
+        <h1
           className={`${styles.body} ${styles.fadeInUp}`}
           style={{ "--fade-delay": "90ms" }}
         >
@@ -26,7 +30,7 @@ const About = () => {
           <br />
           <br />
           Working remotely with clients and partners worldwide.
-        </p>
+        </h1>
         <div className={styles.bottomContainer}>
           <div
             className={`${styles.extraDescription} ${styles.fadeInUp}`}
@@ -131,7 +135,7 @@ const About = () => {
             </div>
           </div>
         </div>
-      </div>
+      </main>
       <Footer dark={true}></Footer>
     </div>
   );
