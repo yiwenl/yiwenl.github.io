@@ -34,12 +34,9 @@
   margin-bottom: 100px;
 }
 
-.coverWrapper {
-  position: absolute;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  top: 0;
-  left: 0;
+.cover {
+  object-fit: cover;
+  pointer-events: none;
 }
 
 .headline {

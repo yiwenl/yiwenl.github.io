@@ -10,13 +10,19 @@ import Footer from "../components/Footer";
 
 export default function Home({ projects }) {
   return (
-    <div>
-      <Meta />
+    <>
+      <Meta
+        path="/"
+        title="Yi-Wen Lin | Creative Coder & Generative Artist | Wensday"
+        description="Explore interactive installations, data visualisations and generative art by Yi-Wen Lin, a Taiwanese creative coder based in London."
+      />
       <Header />
-      <Landing />
-      <ProjectList projects={projects} />
+      <main>
+        <Landing />
+        <ProjectList projects={projects} />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }
 

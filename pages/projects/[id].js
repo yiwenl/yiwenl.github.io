@@ -3,13 +3,14 @@ import SiteData from "../../model/data";
 
 import styles from "../../styles/Project.module.css";
 
-import Image from "next/image";
+import Head from "next/head";
 import { useEffect, useRef } from "react";
 
 // components
 import Meta from "../../components/Meta";
 import Header from "../../components/Header";
 import Media from "../../components/Media";
+import ResponsiveImage from "../../components/ResponsiveImage";
 import Footer from "../../components/Footer";
 import ProjectNavigator from "../../components/ProjectNavigator";
 
@@ -37,9 +38,27 @@ const Project = ({ project }) => {
 
   return (
     <>
-      <Meta title={`Wensday | ${project.title}`} />
+      <Meta
+        path={`/projects/${project.id}/`}
+        title={`${project.title} | Yi-Wen Lin | Wensday`}
+        description={project.seoDescription}
+        image={project.homeCover?.src || project.innerCover}
+        imageAlt={project.homeCover?.alt || project.coverAlt || project.title}
+      />
+      {/* On mobile the description shares the first viewport with the cover. */}
+      <Head>
+        <link
+          rel="preload"
+          href="/fonts/description.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+          media="(max-width: 768px)"
+        />
+      </Head>
       <Header />
-      <div>
+      <main>
+        <h1 className={styles.projectTitle}>{project.title}</h1>
         {coverVideo ? (
           <video
             ref={videoRef}
@@ -56,8 +75,10 @@ const Project = ({ project }) => {
           />
         ) : (
           <div className={styles.imageWrapperMain}>
-            <Image
+            <ResponsiveImage
               src={project.innerCover}
+              priority
+              sizes="100vw"
               fill
               alt={project.coverAlt || project.title}
             />
@@ -79,7 +100,7 @@ const Project = ({ project }) => {
             ))}
           </div>
         </div>
-      </div>
+      </main>
       <ProjectNavigator title={nextProject.title} id={nextProject.id} />
       <Footer mini={true} />
     </>

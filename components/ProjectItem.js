@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
+import ResponsiveImage from "./ResponsiveImage";
 import styles from "../styles/ProjectItem.module.css";
 
 const ProjectItem = ({
-  project: { id, title, subtitle, homeCover, innerCover },
+  project: { id, title, subtitle, homeCover, innerCover, coverAlt },
 }) => {
   return (
     <div className={styles.container}>
@@ -20,9 +20,10 @@ const ProjectItem = ({
       </div>
       <div className={styles.imageWrapper}>
         <Link href="/projects/[id]" as={`/projects/${id}`}>
-          <Image
+          <ResponsiveImage
             src={homeCover?.src || innerCover}
-            alt={homeCover?.alt || title}
+            alt={homeCover?.alt || coverAlt || title}
+            sizes="100vw"
             fill
           />
         </Link>

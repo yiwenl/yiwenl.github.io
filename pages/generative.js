@@ -11,11 +11,18 @@ import GenerativeItem from "../components/GenerativeItem";
 
 const Generative = () => {
   const { generatives } = SiteData;
+  const shareImage = generatives.circles.gallery[2];
   return (
     <>
-      <Meta title={"Wensday | Generative"} />
+      <Meta
+        path="/generative/"
+        title="Generative Art Collections by Yi-Wen Lin | Wensday"
+        description="Browse Yi-Wen Lin’s generative art collections, from the shifting planes of light in Gleam to the ink landscapes of Peaks and the woven lines of Threads."
+        image={`/assets/generative/${shareImage.path}`}
+        imageAlt={shareImage.alt}
+      />
       <Header />
-      <div className={styles.container}>
+      <main className={styles.container}>
         <h1 className={styles.title}>
           Generative Art
           <br />
@@ -45,7 +52,7 @@ const Generative = () => {
             <GenerativeItem index={15} project={generatives.circles} />
           </div>
         </div>
-      </div>
+      </main>
       <Footer />
     </>
   );

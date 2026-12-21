@@ -30,7 +30,7 @@
   opacity: 0.55;
 }
 
-.container h1 {
+.container h2 {
   padding-left: 30px;
   font-family: title, serif;
   font-size: 56px;
@@ -55,7 +55,7 @@
     grid-template-columns: 60px 1fr 60px;
   }
 
-  .container h1 {
+  .container h2 {
     font-size: 5.5vw;
     text-align: center;
     padding: 0;
@@ -70,7 +70,7 @@
     padding: 0 16px;
   }
 
-  .container h1 {
+  .container h2 {
     font-size: 24px;
   }
 
