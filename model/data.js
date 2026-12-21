@@ -120,12 +120,16 @@ At its core, the project is about making complexity approachable—giving users 
           alt: "A visitor raises a hand towards strands of data branching out beneath a 3D diagram of connected services.",
         },
         {
-          type: "vimeo",
+          type: "video",
           url: "https://youtu.be/7fiJKrWAsJg",
+          title: "IBM Observability Solutions, video 1",
+          poster: "/assets/projects/ibm-cover.jpg",
         },
         {
-          type: "vimeo",
+          type: "video",
           url: "https://youtu.be/_l1FyznFs7I",
+          title: "IBM Observability Solutions, video 2",
+          poster: "/assets/projects/ibm02.jpg",
         },
       ],
     },
@@ -161,8 +165,10 @@ This project marked my first experience building an interactive system in Unity 
           alt: "Two laptops beside the stage show a virtual altar on one screen and a grid of labelled points on the other.",
         },
         {
-          type: "vimeo",
+          type: "video",
           url: "https://www.youtube.com/watch?v=QV0_ccMzSv4",
+          title: "Brain Virtual Theater",
+          poster: "/assets/projects/bvt-cover.jpg",
         },
       ],
     },
@@ -200,8 +206,10 @@ At the moment of sunrise, step towards the future.
           alt: "Mobile screens show the festival schedule, audience activity, a visitor’s RGB scores and the resulting artwork.",
         },
         {
-          type: "vimeo",
+          type: "video",
           url: "https://vimeo.com/764434760/978e00b006",
+          title: "La Nuit Lumière",
+          poster: "/assets/projects/laNuit-01.jpg",
         },
       ],
     },
@@ -233,8 +241,10 @@ Progressing through the questions, if the user has left more footprints on the i
           alt: "A visitor faces a portrait made of scattered blue marks beside the illuminated exhibition text.",
         },
         {
-          type: "vimeo",
+          type: "video",
           url: "https://vimeo.com/387633341",
+          title: "Data Face Print",
+          poster: "/assets/projects/dfp-CoverInner.jpg",
         },
         {
           type: "image",
@@ -259,8 +269,10 @@ The project is built with a customized WebGL library. Capture the mouse scroll t
       `,
       medias: [
         {
-          type: "vimeo",
+          type: "video",
           url: "https://vimeo.com/768524473",
+          title: "FC Bayern Pulse",
+          poster: "/assets/projects/pulse02.jpg",
         },
         {
           type: "image",
@@ -297,8 +309,10 @@ The visualization is built using WebGL and a custom library. Processing for capt
       `,
       medias: [
         {
-          type: "vimeo",
+          type: "video",
           url: "https://vimeo.com/534333355",
+          title: "Sibos 2018, video 1",
+          poster: "/assets/projects/sibos01.jpg",
         },
         {
           type: "image",
@@ -322,8 +336,10 @@ The visualization is built using WebGL and a custom library. Processing for capt
         },
 
         {
-          type: "vimeo",
+          type: "video",
           url: "https://vimeo.com/534357972",
+          title: "Sibos 2018, video 2",
+          poster: "/assets/projects/sibosCoverInner.jpg",
         },
       ],
     },

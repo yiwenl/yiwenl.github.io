@@ -23,14 +23,34 @@
 }
 
 .coverVideo {
-  display: block;
+  background: #000;
+  padding-top: 50px;
+}
+
+.videoStage {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   max-height: calc(100svh - 50px);
+}
+
+.videoStage video,
+.videoStage button img {
   object-fit: contain;
-  box-sizing: content-box;
-  padding-top: 50px;
-  background: #000;
+  opacity: 1;
+}
+
+.videoStage button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+
+.videoError {
+  position: relative;
+  padding: 10px 14px;
+  background: #000c;
+  color: white;
+  font: 16px/1.2 Inconsolata, monospace;
 }
 
 .credit {

@@ -1,0 +1,20 @@
+# Apache hosting for wensday.co. Keep existing host redirects when deploying.
+<IfModule mod_headers.c>
+  # Keep short visits fast and pick up new deployments within a minute.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=60, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(json|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Original media and fonts may be replaced without changing their names.
+  <FilesMatch "\.(woff2?|jpg|jpeg|png|webp|svg|mp4|ico)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+
+  # Only content-hashed WebP variants and Next.js bundles are immutable.
+  <FilesMatch "^(?:.+-[0-9]+-[a-f0-9]{12}\.webp|(?:.+[-.])?[a-f0-9]{16}\.(?:js|css))$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

@@ -4,11 +4,11 @@ import SiteData from "../../model/data";
 import styles from "../../styles/Project.module.css";
 
 import Head from "next/head";
-import { useEffect, useRef } from "react";
 
 // components
 import Meta from "../../components/Meta";
 import Header from "../../components/Header";
+import CoverVideo from "../../components/CoverVideo";
 import Media from "../../components/Media";
 import ResponsiveImage from "../../components/ResponsiveImage";
 import Footer from "../../components/Footer";
@@ -25,16 +25,6 @@ const Project = ({ project }) => {
   const nextIndex = index === projects.length - 1 ? 0 : index + 1;
   const nextProject = projects[nextIndex];
   const { medias, description, coverVideo, credit } = project;
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-    // Native controls remain available when the browser blocks autoplay.
-    video.play().catch(() => {});
-  }, [coverVideo]);
 
   return (
     <>
@@ -60,19 +50,7 @@ const Project = ({ project }) => {
       <main>
         <h1 className={styles.projectTitle}>{project.title}</h1>
         {coverVideo ? (
-          <video
-            ref={videoRef}
-            className={styles.coverVideo}
-            style={{ aspectRatio: project.coverVideoAspectRatio }}
-            src={coverVideo}
-            poster={project.innerCover}
-            aria-label={project.coverAlt || project.title}
-            muted
-            playsInline
-            loop
-            controls
-            preload="none"
-          />
+          <CoverVideo key={coverVideo} project={project} />
         ) : (
           <div className={styles.imageWrapperMain}>
             <ResponsiveImage
@@ -95,8 +73,8 @@ const Project = ({ project }) => {
           </div>
 
           <div className={styles.medias}>
-            {medias.map((m, i) => (
-              <Media key={"media" + i} media={m} />
+            {medias.map((m) => (
+              <Media key={m.url} media={m} cover={project.innerCover} />
             ))}
           </div>
         </div>
