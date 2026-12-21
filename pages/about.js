@@ -107,6 +107,15 @@ const About = () => {
             >
               <p className={styles.linksTitle}>More Links</p>
               <p>
+                <a
+                  href="/CV_Yi-Wen.LIN.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  CV (PDF)
+                </a>
+              </p>
+              <p>
                 <a href="https://vimeo.com/yiwenlin" target="_blank">
                   Vimeo
                 </a>{" "}
